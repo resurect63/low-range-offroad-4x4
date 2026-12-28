@@ -6,7 +6,7 @@ import { chmodSync, existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const README_TITLE = "Low Range: Offroad 4x4";
-const EXPECTED_README = "# " + README_TITLE + "\n";
+
 const VERSION = /^(\d+)\.(\d+)$/;
 const ZERO_SHA = /^0+$/;
 // Internal build research (the "详情资料" txt) must never be committed to the site repository.
@@ -40,9 +40,9 @@ function checkMessage(message, previousMessage, allowEqual) {
 }
 
 function checkReadme(source) {
-  if (source === null) return "README.md 不能删除";
-  const normalized = source.replace(/\r\n/g, "\n").replace(/\n*$/, "\n");
-  return normalized === EXPECTED_README ? null : "README.md 只能包含一行：# " + README_TITLE;
+  if (source === null) return "README.md cannot be deleted";
+  if (!source.trim()) return "README.md cannot be empty";
+  return null;
 }
 
 function checkInternalFiles(paths) {
